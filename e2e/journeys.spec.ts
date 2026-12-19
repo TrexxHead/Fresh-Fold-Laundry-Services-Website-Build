@@ -85,11 +85,12 @@ test("reduced-motion preference minimizes booking transitions", async ({ page })
 test("captures desktop owner-review preview", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "Desktop capture");
   await page.goto("/");
-  await page.screenshot({ path: "artifacts/freshfold-home-desktop.png", fullPage: true });
+  await page.screenshot({ path: "artifacts/freshfold-home-desktop.png", fullPage: true, caret: "initial" });
 });
 
 test("captures mobile booking preview", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-320", "Mobile capture");
   await page.goto("/book");
-  await page.screenshot({ path: "artifacts/freshfold-booking-mobile.png", fullPage: true });
+  // Avoid injecting inline caret styles into form fields during hydration.
+  await page.screenshot({ path: "artifacts/freshfold-booking-mobile.png", fullPage: true, caret: "initial" });
 });
